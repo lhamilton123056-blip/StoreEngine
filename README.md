@@ -12,7 +12,7 @@ The project was developed using Python and Flask, incorporating an automated dat
 
 StoreEngine is a non-commercial academic project created to explore web development, backend functionality, and database integration.
 
-##Technologies
+## Technologies
 
 - Python
 
@@ -27,6 +27,6 @@ StoreEngine is a non-commercial academic project created to explore web developm
 - JavaScript
 
 
-##Project Purpose
+## Project Purpose
 
 This project was created as part of a high school programming assignment, providing an opportunity to practice web application development and database management through a simulated technology store.
