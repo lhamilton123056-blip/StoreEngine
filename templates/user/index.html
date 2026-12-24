@@ -18,20 +18,22 @@
     <div class="wrapper">
         <center> <h1 class="bien">Bienvenido</h1></center>
 
+
+      
         <div class="c">
             <div class="ic">
                 <div>
-                    <a href="/iniciar_sesion"><i class="bi bi-person-fill i1"></i></a> 
+                    <a href="{{ url_for('iniciar_sesion') }}"><i class="bi bi-person-fill i1"></i></a> 
                     <p>iniciar sesión</p>
                 </div>
 
                 <div>
-                    <a href="/crear"><i class="bi bi-person-fill-add i2"></i></a>
+                    <a href="{{ url_for('crear_cuenta') }}"><i class="bi bi-person-fill-add i2"></i></a>
                     <p>crear cuenta</p>
                 </div>
 
                 <div>
-                    <a href="/inicio"><i class="bi bi-person-dash i2"></i></a>
+                    <a href="{{ url_for('menu') }}"><i class="bi bi-person-dash i2"></i></a>
                     <p>Saltar inicio</p>
                 </div>
             </div>
