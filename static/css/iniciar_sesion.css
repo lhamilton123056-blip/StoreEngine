@@ -8,3 +8,26 @@
     margin: 0;
     padding: 0;
 }
+
+.i1{
+    margin-left: auto;
+    margin-right: auto;
+    height: 50%;
+    margin-top: 10px;
+}
+/* form input{
+     width: 50%;
+    background: transparent;
+    border-style: none;
+    border-bottom: 2px solid #ffffff;
+    color: white;
+    margin-top: 5px;
+} */
+
+#aceptar{
+    border-radius: 20px;
+    padding: 10px;
+    font-size: 15px;
+    text-transform: uppercase;
+    right: 0;
+}

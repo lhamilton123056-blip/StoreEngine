@@ -7,6 +7,11 @@
     <title>Iniciar sesion</title>
 </head>
 <body>
+
+    {% extends "forms.html" %}
+  
+    {% block content %}
+
     <h1 class="col-12">Ingresar el correo</h1>
     <input required class="col-12" type="text" id="email" name="email" placeholder="ejemplo@gmail.com">
     <p class="candid_mensaje">{{err1}}</p>
@@ -14,5 +19,8 @@
     <h1 class="col-12 margin-top-5">Ingresar la contraseña</h1>
     <input class="col-12" required type="text" id="psw" name="psw" placeholder="contraseña">
     <p class="candid_mensaje">{{err2}}</p> 
+
+    {% endblock %}
+
 </body>
 </html>

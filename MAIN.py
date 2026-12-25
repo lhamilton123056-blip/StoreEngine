@@ -10,8 +10,10 @@ def index():
 def crear_cuenta():
     return render_template("user/crear_cuenta.html")
 
-@app.route('/iniciar_sesion')
+@app.route('/iniciar_sesion', methods = ['POST'])
 def iniciar_sesion():
+    if request.method == 'POST':
+        email = request.form['email']
     return render_template("user/iniciar_sesion.html")
 
 @app.route('/menu')
