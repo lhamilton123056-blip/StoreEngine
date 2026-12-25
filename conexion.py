@@ -92,3 +92,36 @@ class conexion:
 
             print("Faltantes:", tablas_esperadas - tablas_existentes)
             print("Adicionales:", tablas_existentes - tablas_esperadas) 
+            
+    def getFetch(self):
+        return self.fetch
+        
+    def crear_DB(self, extension):
+        self.execute_query(f"create schema {self.db+extension}")
+        self.execute_query(f"use {self.db+extension}")
+        self.crear_tablas()      
+        
+    def execute_query(self, query):
+        try:
+            print(query)
+
+            self.cursor.execute(query)
+
+            print("___Consulta exitosa")
+
+            # Si la consulta devuelve resultados
+            if self.cursor.description is not None:
+                self.fetch = self.cursor.fetchall()
+                return self.fetch
+
+            # Si no devuelve resultados
+            self.conn.commit()
+            return 1
+
+        except Exception as e:
+            print("_________________> Fallo la consulta")
+            print(e)
+            return -1
+        
+    def crear_tablas(self):
+        instrucciones_creacion = ("CREATE TABLE", "INSERT INTO")
