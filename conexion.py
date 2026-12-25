@@ -132,6 +132,11 @@ class conexion:
                     "nombre varchar(50) not null,telefono varchar(10) not null, "
                     "edad int(3) not null,email varchar(100) not null, "
                     "psw varchar(20) not null,foto_perfil varchar(200));",
+                    
+                " empleados(id_empleado int not null auto_increment primary key, "
+                    "id_cuenta int not null,rango int not null, "
+                    "foreign key (id_cuenta) references cuentas(id_cuenta));",
+                
             
             ),         
             
