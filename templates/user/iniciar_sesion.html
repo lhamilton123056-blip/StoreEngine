@@ -9,13 +9,29 @@
 <body>
 
 
-    <h1 class="col-12">Ingresar el correo</h1>
-    <input required class="col-12" type="text" id="email" name="email" placeholder="ejemplo@gmail.com">
-    <p class="candid_mensaje">{{err1}}</p>
+    <form action="{{ url_for('iniciar_sesion') }}" method="POST">
 
-    <h1 class="col-12 margin-top-5">Ingresar la contraseña</h1>
-    <input class="col-12" required type="text" id="psw" name="psw" placeholder="contraseña">
-    <p class="candid_mensaje">{{err2}}</p> 
+        <input
+            type="email"
+            name="email"
+            placeholder="Correo electrónico"
+            required
+        >
+
+        <input
+            type="password"
+            name="contraseña"
+            placeholder="Contraseña"
+            required
+        >
+
+        <button type="submit">Iniciar sesión</button>
+
+    </form>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
 
 </body>
 </html>
