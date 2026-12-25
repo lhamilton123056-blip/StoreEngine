@@ -173,3 +173,12 @@ class conexion:
                 self.execute_query(instrucciones_creacion[c] + " " + query)
         
         self.execute_query("set sql_safe_updates=0")
+        
+    def detectar_Instruccion(self, query):
+        query = query.lower()
+        SinEspacios = query.replace(" ","")
+        c = 0
+        for inst in self.instrucciones:
+            if((SinEspacios.split(inst))[0]==""):
+                return c
+            c+=1
