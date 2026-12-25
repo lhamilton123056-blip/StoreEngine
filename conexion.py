@@ -136,6 +136,20 @@ class conexion:
                 " empleados(id_empleado int not null auto_increment primary key, "
                     "id_cuenta int not null,rango int not null, "
                     "foreign key (id_cuenta) references cuentas(id_cuenta));",
+                    
+                " categoria(id_categoria int not null primary key auto_increment, "
+                    "nombre varchar(20) not null);",
+                    
+                " plataformas(id_plataforma int not null auto_increment primary key, "
+                    "nombre varchar(20));",
+                
+                " productos(codigo int not null auto_increment primary key, "
+                    "nombre varchar(50),categoria int not null,n_ventas int not null, "
+                    "precio float not null,descuento float(9),fecha_limite_descuento date, "
+                    "existencias varchar(4),descripcion varchar(150), "
+                    "img_presentacion varchar(200),"
+                    "foreign key (categoria) references categoria(id_categoria));"
+                
                 
             
             ),         
