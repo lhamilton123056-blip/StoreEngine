@@ -35,3 +35,60 @@ class conexion:
         except:
             # print("conexion 2")
             self.conn = pymysql.connect(host = 'localhost', user = 'root', password="")
+            
+    def conectarDB(self, extension):
+        nombre_db = self.db + extension
+        query =(
+            "SELECT schema_name "
+            "FROM information_schema.schemata "
+            f"WHERE schema_name = '{nombre_db}'"
+        )
+        self.execute_query(query)
+        existe_db = len(self.getFetch()) > 0
+
+        if not existe_db:
+            self.execute_query(
+                f"CREATE DATABASE IF NOT EXISTS {nombre_db}"
+            )
+
+            self.execute_query(f"USE {nombre_db}")
+            self.crear_tablas()
+
+            print("Base de datos creada correctamente")
+            return
+
+        self.execute_query(f"USE {nombre_db}")
+
+        query = (
+            "SELECT table_name FROM information_schema.tables "
+            f"WHERE table_schema = '{nombre_db}'"
+        )
+
+        self.execute_query(query)
+
+        tablas_existentes = {
+            fila[0] for fila in self.getFetch()
+        }
+
+        tablas_esperadas = {
+            "cuentas",
+            "empleados",
+            "categoria",
+            "plataformas",
+            "productos",
+            "videojuego_has_plataforma",
+            "imagenes_productos",
+            "mensajes_privados",
+            "historial"
+        }
+        if tablas_existentes == tablas_esperadas:
+            print("La BD es correcta")
+
+        else:
+            print("Las tablas no coinciden")
+        
+            print("Tablas existentes:", tablas_existentes)
+            print("Tablas esperadas:", tablas_esperadas)
+
+            print("Faltantes:", tablas_esperadas - tablas_existentes)
+            print("Adicionales:", tablas_existentes - tablas_esperadas) 
