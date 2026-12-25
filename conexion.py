@@ -148,8 +148,23 @@ class conexion:
                     "precio float not null,descuento float(9),fecha_limite_descuento date, "
                     "existencias varchar(4),descripcion varchar(150), "
                     "img_presentacion varchar(200),"
-                    "foreign key (categoria) references categoria(id_categoria));"
+                    "foreign key (categoria) references categoria(id_categoria));",
+                    
+                " videojuego_has_plataforma(cod_videojuego int not null, "
+                    "plataforma int not null, "
+                    "foreign key(cod_videojuego) references productos(codigo), "
+                    "foreign key (plataforma) references plataformas(id_plataforma));",
                 
+                " imagenes_productos(id_imagen int primary key not null auto_increment,"
+                    "direccion varchar(200),codigo_producto int not null,"
+                    "foreign key (codigo_producto) references productos(codigo));",
+                
+                " historial(id_registro int auto_increment primary key, "
+                    "id_cuenta int not null, codigo_producto int not null, "
+                    "cantidad int not null,total float not null, "
+                    "concretado boolean not null, fecha date not null, "
+                    "foreign key(id_cuenta) references cuentas(id_cuenta), "
+                    "foreign key(codigo_producto) references productos(codigo));" 
                 
             
             ),         
