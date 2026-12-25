@@ -5,10 +5,18 @@ from dotenv import load_dotenv
 load_dotenv()
 db = "cuentan"
 
-def inicializar_db():
-    db.conexion("cuentan",7,8)
+def inicializar_bd():
+    db = conexion("cuentan",7,8)
     db.conn.close()
     
+def conectpymy():
+    return pymysql.connect(
+        host = 'localhost',
+        user = os.getenv("DB_USER"),
+        password = os.getenv("DB_PASSWORD"),
+        database = "cuentan"
+    )
+
 class conexion:
     conn=None
     cursor=None
@@ -78,7 +86,6 @@ class conexion:
             "productos",
             "videojuego_has_plataforma",
             "imagenes_productos",
-            "mensajes_privados",
             "historial"
         }
         if tablas_existentes == tablas_esperadas:
