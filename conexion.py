@@ -165,8 +165,11 @@ class conexion:
                     "concretado boolean not null, fecha date not null, "
                     "foreign key(id_cuenta) references cuentas(id_cuenta), "
                     "foreign key(codigo_producto) references productos(codigo));" 
-                
-            
-            ),         
-            
+            )         
         )
+        
+        for c in range(0,2):
+            for query in queries[c]:
+                self.execute_query(instrucciones_creacion[c] + " " + query)
+        
+        self.execute_query("set sql_safe_updates=0")
