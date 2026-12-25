@@ -1,0 +1,10 @@
+@import url("basico.css");
+@import url("login.css");
+
+:root{
+    --fondo-body:url(/static/fondo_inicio/fondo_inicio.jpg)
+}
+*{
+    margin: 0;
+    padding: 0;
+}

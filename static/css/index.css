@@ -150,11 +150,11 @@ body{
 }
 
 .c .ic i:hover  {
-    transform: scale(1);
-    transition:all 0.6s ease;
+    transform: scale(1); 
+    transition:all 0.4s ease;
     font-size: 100px;
     background: rgba(236, 235, 235, 0.89);
-    padding: 80px;
+    padding: 70px;
     box-shadow: 3px 3px 20px rgb(124, 123, 123),
                 5px 5px 20px rgb(121, 118, 118)
                 ;
