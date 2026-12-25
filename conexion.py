@@ -125,3 +125,14 @@ class conexion:
         
     def crear_tablas(self):
         instrucciones_creacion = ("CREATE TABLE", "INSERT INTO")
+        
+        queries = (
+               (
+                " cuentas (id_cuenta int auto_increment PRIMARY KEY, "
+                    "nombre varchar(50) not null,telefono varchar(10) not null, "
+                    "edad int(3) not null,email varchar(100) not null, "
+                    "psw varchar(20) not null,foto_perfil varchar(200));",
+            
+            ),         
+            
+        )
