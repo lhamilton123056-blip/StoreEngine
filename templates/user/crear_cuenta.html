@@ -12,6 +12,11 @@
   <link rel="stylesheet" href="../static/css/crear.css">
 </head>
 <body>
-    
+  {% extends "base_relleno.html" %}
+  {% block campos %}
+    <input type="text" name="nombre" placeholder="nombre" required>
+    <input type="email" name="email" placeholder="correo" required>
+    <input type="password" name="psw" placeholder="contraseña" required>
+  {% endblock %} 
 </body>
 </html>
