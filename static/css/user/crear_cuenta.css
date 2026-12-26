@@ -1,6 +1,29 @@
+@import url('https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
+@import url('https://fonts.googleapis.com/css?family=Poppins:300.300i,400,500,600,700,800,900&display=swap');
+
+@import url("Lds.css");
+
+body{
+    background-image: var(--fondo-body);
+    background-size: cover;
+    background-repeat:no-repeat ;
+}
+.None{
+    display:none;
+}
+.margin-top-5{
+    margin-top:5%;
+}
+.row{
+    max-width: 100%;
+    margin:0;
+}
+
+
 :root{
     --fondo-body:url(
-        /static/fondo_crear/fondo_crear.jpg
+        ../../../static/fondos_usuario/fondo_crear.jpg
     );
 }
 

@@ -3,7 +3,7 @@
 @import url('https://fonts.googleapis.com/css?family=Poppins:300.300i,400,500,600,700,800,900&display=swap');
 
 :root{
-    --fondo-body:url(../../../static/fondo_inicio.jpg/fondo_inicio.jpg)
+    --fondo-body:url(../../../static/fondos_usuario/fondo_inicio.jpg)
 }
 *{
     margin: 0;
