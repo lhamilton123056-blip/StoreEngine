@@ -20,7 +20,7 @@ def crear_cuenta():
 def iniciar_sesion():
     if request.method == 'POST':
         email = request.form['email']
-        psw = request.form['contraseña']
+        psw = request.form['psw']
 
         conn = conectpymy()
         cursor = conn.cursor()
