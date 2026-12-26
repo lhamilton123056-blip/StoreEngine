@@ -103,11 +103,7 @@ def menu(id=None, nombre=None):
     else:
         mensaje = "Bienvenido"
 
-    return render_template(
-        "user/menu.html",
-        id_user=id,
-        mensaje=mensaje
-    )
+    return render_template("user/menu.html", id_user=id, mensaje=mensaje)
 
 
 @app.route('/iniciar_sesion.css')
