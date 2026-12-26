@@ -1,14 +1,14 @@
 const images = [
+    "../static/Menu_images/REV_VERONICA.jpeg",
+    "../static/Menu_images/GTA6.jpg",
     "../static/Menu_images/AIR.jpg",
     "../static/Menu_images/CONSOLAS.jpEg",
     "../static/Menu_images/DIABLO_IV.jpg",
     "../static/Menu_images/F1.jpg",
-    "../static/Menu_images/GTA6.jpg",
     "../static/Menu_images/IPHONE_18.jpg",
     "../static/Menu_images/MARIOKART.jpg",
     "../static/Menu_images/NINTENDO.jpg",
-    "../static/Menu_images/PS5.jpeg",
-    "../static/Menu_images/REV_VERONICA.jpeg"
+    "../static/Menu_images/PS5.jpeg"
 
   ];
   
