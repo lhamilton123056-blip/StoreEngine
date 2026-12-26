@@ -1,0 +1,46 @@
+:root{
+    --fondo-body:url(
+        /static/fondo_crear/fondo_crear.jpg
+    );
+}
+
+.centrado{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+}
+/* .hidden{
+    overflow: hidden;
+    
+} */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+.i1{
+    margin-left: auto;
+    margin-right: auto;
+    height: 50%;
+    margin-top: 10px;
+}
+#tel::placeholder, #nombre::placeholder, #number::placeholder, #email::placeholder, #psw::placeholder {
+    color:rgb(167, 154, 154);
+    font-size: 15px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+#text, #text1, #text2, #text3, #text4{
+    display: block;
+    color: #999;
+    font-weight: 500;
+    padding: 5px 0 ;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.75em;
+}
