@@ -18,7 +18,7 @@ body{
     align-items: center;
     min-height: 20vh;
     background:linear-gradient(90deg, black, rgb(145, 189, 218), black);
-    box-shadow: 5px 5px 10px white;
+    box-shadow: 5px 5px 10px rgba(255, 255, 255, 0.295);
 }
 
 .menu ul{
@@ -114,3 +114,33 @@ body{
     transition-delay: 0.25s;
 
 }
+
+#background-images {
+    position: absolute;
+    top: 23vh;
+    left: 15%;
+    width: 70%;
+    height: 70%;
+
+    background-size: contain; /* Antes: cover */
+    background-repeat: no-repeat;
+    background-position: center;
+
+    animation: fadeImages 5s infinite;
+    border-radius: 15px;
+    overflow:  hidden;
+}
+  @keyframes fadeImages{
+    0% {
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    75% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
