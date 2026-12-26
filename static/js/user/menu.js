@@ -10,4 +10,4 @@ const images = [
   }
   changeBackground(); // Cambiar la imagen inicial
   
-  setInterval(changeBackground, 3000); // Cambiar la imagen cada 3 segundos (5000 milisegundos)
+  setInterval(changeBackground, 5000); // Cambiar la imagen cada 3 segundos (5000 milisegundos)
