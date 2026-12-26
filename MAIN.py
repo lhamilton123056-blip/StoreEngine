@@ -31,7 +31,7 @@ def crear_cuenta():
             cursor = conn.cursor()
         
             cursor.execute(
-                "SELECT email FROM cuentas WHERE email =%s",
+                "SELECT id_cuenta FROM cuentas WHERE email =%s",
                 (email,)
             )
             
@@ -42,7 +42,7 @@ def crear_cuenta():
                     (nombre, telefono, edad, email, generate_password_hash(psw))
                 )
                 conn.commit()
-                return redirect(url_for('menu'))
+                return redirect(url_for('menu', id = cursor.lastrowid, nombre = nombre))
             mnsj = "ERROR: el correo ya exsiste"
             
         except Exception as e:
@@ -79,7 +79,7 @@ def iniciar_sesion():
                 session['id_cuenta'] = usuario[0]
                 session['nombre'] = usuario[1]
                 print("Inicio de sesion correctos, se dirigirá a menu")
-                return redirect(url_for('menu'))
+                return redirect(url_for('menu', id =usuario[0], nombre = usuario[1]))
             
             return render_template("user/iniciar_sesion.html", 
                                    error = "correo o contraseña incorrectos")
@@ -96,8 +96,18 @@ def iniciar_sesion():
     return render_template("user/iniciar_sesion.html")
 
 @app.route('/menu')
-def menu():
-    return render_template("user/menu.html")
+@app.route('/menu/<int:id>/<string:nombre>')
+def menu(id=None, nombre=None):
+    if nombre:
+        mensaje = f"Bienvenido {nombre}"
+    else:
+        mensaje = "Bienvenido"
+
+    return render_template(
+        "user/menu.html",
+        id_user=id,
+        mensaje=mensaje
+    )
 
 
 @app.route('/iniciar_sesion.css')
