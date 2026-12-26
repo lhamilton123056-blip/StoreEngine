@@ -1,22 +1,66 @@
 <!DOCTYPE html>
-<!-- Modificado: python , crear.html,crear.css,
-  iniciar_sesion.html-->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE-edge">
-  <meta name="viewport" content="width=device-width,
-  initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crear cuenta</title>
-
   <link rel="stylesheet" href="../static/css/crear.css">
 </head>
-<body>
-  {% extends "base_relleno.html" %}
-  {% block campos %}
-    <input type="text" name="nombre" placeholder="nombre" required>
-    <input type="email" name="email" placeholder="correo" required>
-    <input type="password" name="psw" placeholder="contraseña" required>
-  {% endblock %} 
+<body class="hidden">
+  {% if mnsj %}
+    <article id="error" display = "None">
+      {{ mnsj }}
+    </article>
+  {% endif %}
+
+  <div class="">
+    <a class="boton1" href="/"><span>Regresar</span></a>
+  </div>
+
+  <h3 class="text-center" id="Titulo">Crear cuenta</h3>
+
+  <header class="row">
+    <section class="col-sm-1 col-md-2 col-lg-3 col-xl-2"></section>
+
+    <form id="form" class="col" style="margin:0 5% !important;"  method="post">
+      <main class="row">
+        <div class="candid_mensaje None">{{mnsj}}</div>
+        <span class="col-1"></span>
+        <span class="col">
+          <article class="row">
+            <input value="{{datos.nombre}}" class="col-12" type="text" id="nombre" name="nombre" placeholder="nombre de usuario" onkeyup="validarnombre()" required>
+            <span class="col-12" id="text3"></span>
+
+            <input value="{{datos.telefono}}" class="col-12" type="tel" id="tel" name="telefono" placeholder="numero de celular" onkeyup="validartel()" required>
+            <span class="col-12" id="text1"></span>
+
+            <input value="{{datos.edad}}" class="col-12" type="number" id="number" name="edad" placeholder="Edad" onkeyup="validaredad()" required>
+            <span class="col-12" id="text2"></span>
+
+            <input value="{{datos.email}}" class="col-12" type="email" id="email" name="email" placeholder="ejemplo@gmail.com" onkeyup="validaremail()">
+            <span class="col-12" id="text"></span>
+
+            <input value="{{datos.psw}}" class="col-12" type="password" id="psw" name="psw" placeholder="contraseña" onkeyup="validarpsw()">
+            <span class="col-12" id="text4"></span>
+          </article>
+        </span>
+        <span class="col-1"></span>
+      </main>
+
+      <main class="row">
+        <span class="col-3"></span>
+        <button type="submit" value="Aceptar" id="aceptar" class="col aceptar boton2">Aceptar</button>
+        <span class="col-3"></span>
+      </main>
+    </form>
+
+    <section class="col-sm-1 col-md-2 col-lg-3 col-xl-2"></section>
+  </header>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+  <script src="../static/js/alerta.js"></script>
+  <script src="../static/js/crear.js"></script>
 </body>
 </html>

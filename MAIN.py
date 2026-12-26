@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request,send_from_directory, redirect, url_for, flash, session
-from werkzeug.security import check_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 import os
 
 from conexion import conectpymy, inicializar_bd
@@ -12,9 +12,49 @@ inicializar_bd()
 @app.route('/')
 def index():
     return render_template("user/index.html")
-@app.route('/crear_cuenta')
+
+
+@app.route('/crear_cuenta', methods=['POST', 'GET'])
 def crear_cuenta():
-    return render_template("user/crear_cuenta.html")
+    mnsj = ""
+    
+    if request.method == 'POST':
+        conn = None
+        try:
+            nombre = request.form['nombre']
+            telefono = request.form['telefono']
+            edad = int(request.form['edad'])
+            email = request.form['email']
+            psw = request.form['psw']
+            
+            conn = conectpymy()
+            cursor = conn.cursor()
+        
+            cursor.execute(
+                "SELECT email FROM cuentas WHERE email =%s",
+                (email,)
+            )
+            
+            if cursor.fetchone() is None: # no hay emails iguales
+                cursor.execute(
+                    "INSERT INTO cuentas(nombre, telefono, edad, email, psw)"
+                    " VALUES (%s, %s, %s, %s, %s)",
+                    (nombre, telefono, edad, email, generate_password_hash(psw))
+                )
+                conn.commit()
+                return redirect(url_for('menu'))
+            mnsj = "ERROR: el correo ya exsiste"
+            
+        except Exception as e:
+            print("ERROR al crear la cuenta: ", e)
+            mnsj = "Ocurrió un error al crear la cuenta"
+        
+        finally:
+            conn.close()
+            cursor.close()
+    return render_template("user/crear_cuenta.html", datos = request.form, mnsj = mnsj)
+
+
 
 @app.route('/iniciar_sesion', methods = ['GET','POST'])
 def iniciar_sesion():
