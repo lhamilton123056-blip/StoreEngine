@@ -8,30 +8,42 @@
 </head>
 <body>
 
+  <article id="error" display="None">{{error}}</article>
 
-    <form action="{{ url_for('iniciar_sesion') }}" method="POST">
+  <div class="">
+    <a class="boton1" href="/"><span>Regresar</span></a>
+  </div>
 
-        <input
-            type="email"
-            name="email"
-            placeholder="Correo electrónico"
-            required
-        >
+  <h3 class="text-center" id="Titulo">Iniciar sesion</h3>
 
-        <input
-            type="password"
-            name="contraseña"
-            placeholder="Contraseña"
-            required
-        >
+  <header class="row">
+    <section class="col-sm-1 col-md-2 col-lg-3 col-xl-2"></section>
 
-        <button type="submit">Iniciar sesión</button>
+    <form id="form" class="col" style="margin:0 5% !important;" action="/iniciar_sesion" method="post">
+      <main class="row">
+        <h1 class="col-12">Ingresar el correo</h1>
+        <input required class="col-12" type="email" id="email" name="email" placeholder="ejemplo@gmail.com">
+        <p class="candid_mensaje">{{err1}}</p>
 
+        <h1 class="col-12 margin-top-5">Ingresar la contraseña</h1>
+        <input required class="col-12" type="password" id="psw" name="psw" placeholder="contraseña">
+        <p class="candid_mensaje">{{err2}}</p>
+      </main>
+
+      <main class="row">
+        <span class="col-3"></span>
+        <button type="submit" value="Aceptar" id="aceptar" class="col aceptar boton3">Aceptar</button>
+        <span class="col-3"></span>
+      </main>
     </form>
 
-    {% if error %}
-        <p style="color: red;">{{ error }}</p>
-    {% endif %}
+    <section class="col-sm-1 col-md-2 col-lg-3 col-xl-2"></section>
+  </header>
+
+  <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+  <script src="../static/js/alerta.js"></script>
+  <script src="../static/js/crear.js"></script>
 
 </body>
 </html>
