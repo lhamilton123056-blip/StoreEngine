@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ titulo }}</title>
+</head>
+<body>
+  <h3>{{ titulo }}</h3>
+  <p>{{ error }}</p>
+  <form method="post">
+    {% block campos %}{% endblock %}
+    <button type="submit">Aceptar</button>
+  </form>
+</body>
+</html>
