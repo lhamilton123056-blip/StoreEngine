@@ -8,7 +8,13 @@
 </head>
 <body>
     {% extends "layout/layout_menu.html" %}
+
     {% block content %}
+        {% include "layout/articles_menu.html" %}
+
+        <!-- Content for articles -->
+        <div id="background-images"></div>
+        <script src="../../static/js/Shop/articles.js"></script>
     {% endblock %}
 
 
