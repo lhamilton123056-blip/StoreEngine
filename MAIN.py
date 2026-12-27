@@ -105,9 +105,16 @@ def menu(id=None, nombre=None):
 
     return render_template("user/menu.html", id_user=id, mensaje=mensaje)
 
+
+
+
 @app.route('/articles')
 def articles():
     return render_template("Shop/articles.html")
+
+@app.route('/layout_menu')
+def layout_menu():
+    return render_template("layout/layout_menu.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
