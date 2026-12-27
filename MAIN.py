@@ -95,6 +95,7 @@ def iniciar_sesion():
             conn.close()
     return render_template("user/iniciar_sesion.html")
 
+
 @app.route('/menu')
 @app.route('/menu/<int:id>/<string:nombre>')
 def menu(id=None, nombre=None):
@@ -112,9 +113,16 @@ def menu(id=None, nombre=None):
 def articles():
     return render_template("Shop/articles.html")
 
+
+
+#LAYOUTS
 @app.route('/layout_menu')
 def layout_menu():
     return render_template("layout/layout_menu.html")
+
+@app.route('/articles_menu')
+def articles_menu():
+    return render_template("layout/articles_menu.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
