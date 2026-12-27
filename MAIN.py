@@ -106,9 +106,5 @@ def menu(id=None, nombre=None):
     return render_template("user/menu.html", id_user=id, mensaje=mensaje)
 
 
-@app.route('/iniciar_sesion.css')
-def serve_iniciar_sesion_css():
-    return send_from_directory('static', 'iniciar_sesion.css')
-
 if __name__ == "__main__":
     app.run(debug=True)
