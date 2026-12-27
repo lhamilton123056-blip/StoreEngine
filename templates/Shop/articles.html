@@ -7,15 +7,18 @@
     <link rel="stylesheet" href="../../static/css/shop/articles.css">
 </head>
 <body>
+ 
     {% extends "layout/layout_menu.html" %}
 
-    {% block content %}
+{% block content %}
+    <div class="contenido">
         {% include "layout/articles_menu.html" %}
 
-        <!-- Content for articles -->
         <div id="background-images"></div>
-        <script src="../../static/js/Shop/articles.js"></script>
-    {% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/Shop/articles.js') }}"></script>
+{% endblock %}
 
 
 </body>

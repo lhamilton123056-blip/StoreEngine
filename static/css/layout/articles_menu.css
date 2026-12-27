@@ -8,8 +8,8 @@
 
 .nav{
     width: 300px;
+    top: -1vh;
     position: relative;
-    top: -2vh;
     overflow: hidden; 
 }
 
@@ -19,6 +19,7 @@
     padding: 5px 0;
     text-decoration: none;
 }
+
 .nav_link--inside{
     border-radius: 6px;
     padding-left: 20px;
@@ -26,6 +27,7 @@
 .nav_link--inside:hover{
     background: #F6F8FA;
 }
+
 .list{
     margin-top: 7%;
     width: 100%;
@@ -41,7 +43,7 @@
     list-style-type: none;
     width: 100%;
     text-align: center;
-    overflow: hidden; /* Agrega esta línea */
+    overflow: hidden; 
 }
 
 .list_item--click{
@@ -52,7 +54,7 @@
     display: flex;
     align-items: center;
     gap: 1em;
-    width: calc(100% - 40px); /* Ajusta el ancho según sea necesario */
+    width: calc(100% - 40px); 
     margin: 0 auto;
 }
 
@@ -73,4 +75,4 @@
     list-style: none;
     transition: height .4s;
     height: 0;
-}
+} 
