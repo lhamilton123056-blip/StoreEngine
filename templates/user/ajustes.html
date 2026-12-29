@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajustes</title>
+</head>
+<body>
+    {% extends "layout/layout_menu.html" %}
+    {% block content %}
+        <div class="contenido">
+            {% include "layout/ajustes_menu.html" %}
+
+            <div id="background-images"></div>
+        </div>
+
+        <script src="{{ url_for('static', filename='js/Shop/articles.js') }}"></script>
+    {% endblock %}   
+</body>
+</html>

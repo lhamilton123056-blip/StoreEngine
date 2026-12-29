@@ -115,7 +115,7 @@ def articles():
 
 @app.route('/ajustes')
 def ajustes():
-    return render_template("ajustes.html")
+    return render_template("user/ajustes.html")
 
 
 
