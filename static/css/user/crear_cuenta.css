@@ -4,27 +4,52 @@
 
 @import url("Lds.css");
 
-body{
-    background-image: var(--fondo-body);
-    background-size: cover;
-    background-repeat:no-repeat ;
+html, body {
+    min-height: 100%;
+    margin: 0;
 }
-.None{
-    display:none;
+
+body {
+    position: relative;
+    background: #080808;
+    overflow-x: hidden;
 }
-.margin-top-5{
-    margin-top:5%;
+
+/* Video de fondo */
+.video-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    z-index: -2;
 }
-.row{
+
+/* Oscurecimiento del video */
+.overlay-fondo {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.151);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.None {
+    display: none;
+}
+
+.margin-top-5 {
+    margin-top: 5%;
+}
+
+.row {
     max-width: 100%;
-    margin:0;
-}
-
-
-:root{
-    --fondo-body:url(
-        ../../../static/fondos_usuario/fondo_crear.jpg
-    );
+    margin: 0;
 }
 h3{
     font-weight: 900;
@@ -38,7 +63,7 @@ form{
     border-radius: 20px;
     width: 40%;
     /* margin:auto !important; */
-    background: rgba(0, 0, 0, 0.432);
+    background: rgba(0, 0, 0, 0.616);
     box-shadow:5px 5px 10px black,
                 5px 5px 30px black,
                 0 0 10px black;
