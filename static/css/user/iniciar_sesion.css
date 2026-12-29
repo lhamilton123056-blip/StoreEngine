@@ -31,8 +31,6 @@ body {
     position: fixed;
     inset: 0;
 
-    background: rgba(0, 0, 0, 0.45);
-
     z-index: -1;
     pointer-events: none;
 }
@@ -97,7 +95,7 @@ form{
     border-radius: 20px;
     width: 40%;
     /* margin:auto !important; */
-    background: rgba(0, 0, 0, 0.432);
+    background: rgba(0, 0, 0, 0.829);
     box-shadow:5px 5px 10px black,
                 5px 5px 30px black,
                 0 0 10px black;
