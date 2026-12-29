@@ -2,31 +2,52 @@
 @import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
 @import url('https://fonts.googleapis.com/css?family=Poppins:300.300i,400,500,600,700,800,900&display=swap');
 
-:root{
-    --fondo-body:url(../../../static/fondos_usuario/fondo_inicio.jpg)
-}
-*{
+html, body {
+    min-height: 100%;
     margin: 0;
-    padding: 0;
 }
 
-body{
-    background-image: var(--fondo-body);
-    background-size: cover;
-    background-repeat:no-repeat ;
+body {
+    position: relative;
+    background: #080808;
+    overflow-x: hidden;
 }
 
-.None{
-    display:none;
+/* Video de fondo */
+.video-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    z-index: -2;
 }
 
+/* Oscurecimiento del video */
+.overlay-fondo {
+    position: fixed;
+    inset: 0;
 
-.margin-top-5{
-    margin-top:5%;
+    background: rgba(0, 0, 0, 0.45);
+
+    z-index: -1;
+    pointer-events: none;
 }
-.row{
+
+.None {
+    display: none;
+}
+
+.margin-top-5 {
+    margin-top: 5%;
+}
+
+.row {
     max-width: 100%;
-    margin:0;
+    margin: 0;
 }
 
 /*Regresar button*/
@@ -51,7 +72,7 @@ body{
         
     
 .boton1:hover{
-    transition-delay:0.2s;
+    transition-delay:0.1s;
     color: #000;
     box-shadow:  0 0 10px rgb(61, 160, 226),
                     0 0 20px rgb(61, 160, 226),
