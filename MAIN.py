@@ -113,6 +113,10 @@ def menu(id=None, nombre=None):
 def articles():
     return render_template("Shop/articles.html")
 
+@app.route('/ajustes')
+def ajustes():
+    return render_template("ajustes.html")
+
 
 
 #LAYOUTS
