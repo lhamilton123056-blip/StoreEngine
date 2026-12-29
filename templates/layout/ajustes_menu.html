@@ -7,6 +7,73 @@
     <link rel="stylesheet" href="../../static/css/layout/articles_menu.css">
 </head>
 <body>
-    
+    <nav class="nav">
+        <ul class="list">
+            <li class="list_item list_item--click">
+                <div class="list_button list_button--click">
+                    <img src="../../static/articles_icons/electronicos.svg" class="list_img">
+                    <a href="#" class="nav_link">Ajustes de página</a>
+                    <img src="../../static/articles_icons/flecha.svg" alt="">
+                </div>
+                <ul class="list_show">
+                    <li class="list_inside">
+                        <a href="" class="nav_link nav_link--inside">Consolas</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="" class="nav_link nav_link--inside">Audifonos</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="/" class="nav_link nav_link--inside">Mandos</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="" class="nav_link nav_link--inside">Televiciones</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="" class="nav_link nav_link--inside">Juegos</a>
+                    </li>
+                </ul> 
+            </li>
+            <li class="list_item list_item--click">
+                <div class="list_button list_button--click">
+                    <img src="../../static/articles_icons/juegos.svg" class="list_img">
+                    <a href="#" class="nav_link">Mi cuenta</a>
+                    <img src="../../static/articles_icons/flecha.svg" alt="">
+                </div>
+                <ul class="list_show">
+                    <li class="list_inside">
+                        <a href="/" class="nav_link nav_link--inside">Todo</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="" class="nav_link nav_link--inside">Gratis</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="/" class="nav_link nav_link--inside">Para celular</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="list_item list_item--click">
+                <div class="list_button list_button--click">
+                    <img src="../../static/articles_icons/descuento.svg" class="list_img">
+                    <a href="#" class="nav_link">Descuentos</a>
+                    <img src="../../static/articles_icons/flecha.svg" alt="">
+                </div>
+                <ul class="list_show">
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Electronica</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Videojuegos</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </nav>   
+
+
+    {% block content %} 
+    {% endblock %} 
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="../../static/js/layout/article_menu.js"></script>  
 </body>
 </html>
